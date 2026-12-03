@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us — Podcast Show Notes Generator | AI-Powered Podcast Summaries</title>
+    <meta name="description" content="Learn about Podcast Show Notes Generator — a free AI tool helping thousands of podcasters create professional show notes in minutes.">
+    <link rel="canonical" href="https://podcast-show-notes-generator.com/about.html">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.4.1/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3BPS9C33HN"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-3BPS9C33HN');
+    </script>
+    <style>
+        :root {
+            --primary: #1e40af;
+            --primary-light: #3b82f6;
+            --secondary: #06b6d4;
+            --accent: #f59e0b;
+            --bg-light: #f8fafc;
+            --bg-card: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+        }
+        .dark {
+            --bg-light: #0f172a;
+            --bg-card: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #e2e8f0;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+        }
+        body { background-color: var(--bg-light); color: var(--text-primary); transition: 0.3s; }
+        .gradient-text { background: linear-gradient(135deg, var(--primary), var(--primary-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .card { background-color: var(--bg-card); border: 1px solid var(--border-color); transition: 0.3s; }
+        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: white; }
+        .btn-primary:hover { opacity: 0.9; }
+        
+        .nav-icon { transition: all 0.3s ease; }
+        .nav-icon:hover { transform: rotate(15deg); }
+        .feature-icon { transition: all 0.3s ease; }
+        .feature-icon:hover { transform: scale(1.15) rotate(5deg); }
+        .social-icon { transition: all 0.3s ease; }
+        .social-icon:hover { transform: translateY(-2px); }
+        .footer-icon { transition: all 0.3s ease; }
+        .footer-icon:hover { transform: scale(1.2); }
+    </style>
+</head>
+<body class="min-h-screen">
+    <nav class="sticky top-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-700">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="index.html" class="flex items-center gap-2">
+                    <i data-lucide="mic-2" class="w-7 h-7 text-blue-600 nav-icon"></i>
+                    <span class="font-bold text-lg gradient-text">PodcastShowNotes.ai</span>
+                </a>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="index.html" class="text-slate-700 dark:text-slate-200 hover:text-blue-600 transition font-medium">Home</a>
+                    <a href="about.html" class="text-blue-600 font-medium">About</a>
+                    <a href="blog/index.html" class="text-slate-700 dark:text-slate-200 hover:text-blue-600 transition font-medium">Blog</a>
+                    <a href="faq.html" class="text-slate-700 dark:text-slate-200 hover:text-blue-600 transition font-medium">FAQ</a>
+                    <a href="contact.html" class="text-slate-700 dark:text-slate-200 hover:text-blue-600 transition font-medium">Contact</a>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleDarkMode()" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <i data-lucide="sun" id="sunIcon" class="w-5 h-5 hidden dark:block text-yellow-400 nav-icon"></i>
+                        <i data-lucide="moon" id="moonIcon" class="w-5 h-5 block dark:hidden text-slate-600 nav-icon"></i>
+                    </button>
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
+                        <i data-lucide="menu" class="w-6 h-6 text-slate-700 dark:text-slate-200 nav-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobileMenu" class="hidden md:hidden bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-700 px-4 py-3 space-y-3">
+            <a href="index.html" class="block text-slate-700 dark:text-slate-200 hover:text-blue-600 transition font-medium">Home</a>
+            <a href="about.html" class="block text-blue-600 font-medium">About</a>
+            <a href="blog/index.html" class="block text-slate-700 dark:text-slate-200 hover:text-blue-600 transition font-medium">Blog</a>
+            <a href="faq.html" class="block text-slate-700 dark:text-slate-200 hover:text-blue-600 transition font-medium">FAQ</a>
+            <a href="contact.html" class="block text-slate-700 dark:text-slate-200 hover:text-blue-600 transition font-medium">Contact</a>
+        </div>
+    </nav>
+
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 max-w-4xl">
+        <div class="text-center mb-12">
+            <h1 class="text-4xl sm:text-5xl font-extrabold mb-4"><span class="gradient-text">About PodcastShowNotes.ai</span></h1>
+            <p class="text-xl text-slate-600 dark:text-slate-300">Empowering podcasters everywhere with free, AI-powered show notes.</p>
+        </div>
+
+        <div class="card rounded-2xl shadow-lg p-6 sm:p-8 mb-8">
+            <img src="https://images.unsplash.com/photo-1590602847861-f357a233211b?w=1200&h=400&fit=crop" alt="Podcast studio with microphone and headphones" class="w-full h-48 sm:h-64 object-cover rounded-xl mb-8">
+            
+            <div class="space-y-6 text-slate-700 dark:text-slate-300 leading-relaxed">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-3">Our Mission</h2>
+                    <p>Podcasting is one of the most intimate and engaging media formats out there. But behind every great episode is hours of work writing show notes — and most podcasters simply don't have the time.</p>
+                    <p>We built PodcastShowNotes.ai to solve this problem. Our mission is to give every podcaster, regardless of budget, access to professional-grade show notes generated in seconds — not hours.</p>
+                </div>
+
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-3">Why We Believe in Free Tools</h2>
+                    <p>In a world where even basic productivity tools are becoming subscription-only, we believe that essential resources for creators should remain freely accessible. No sign-ups. No credit cards. No freemium traps.</p>
+                    <p>Just paste your link, pick a template, and get your show notes. That's it. We monetize through non-intrusive ads rather than charging creators directly.</p>
+                </div>
+
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-3">What Makes Us Different</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+                        <div class="flex gap-3 hover:gap-4 transition-all">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5 feature-icon"></i>
+                            <div>
+                                <h4 class="font-semibold mb-1">Zero Friction</h4>
+                                <p class="text-sm text-slate-500 dark:text-slate-400">No account creation. No email required. Just open and use.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3 hover:gap-4 transition-all">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5 feature-icon"></i>
+                            <div>
+                                <h4 class="font-semibold mb-1">Three Smart Templates</h4>
+                                <p class="text-sm text-slate-500 dark:text-slate-400">Interview, Solo, and Technical formats cover 95% of podcast types.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3 hover:gap-4 transition-all">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5 feature-icon"></i>
+                            <div>
+                                <h4 class="font-semibold mb-1">Complete Privacy</h4>
+                                <p class="text-sm text-slate-500 dark:text-slate-400">Processing happens in your browser. We never store your content.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3 hover:gap-4 transition-all">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5 feature-icon"></i>
+                            <div>
+                                <h4 class="font-semibold mb-1">Truly Free Forever</h4>
+                                <p class="text-sm text-slate-500 dark:text-slate-400">No premium tier. No feature gating. Every feature, every time.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-3">Who We Serve</h2>
+                    <p>We serve independent podcasters, small podcast networks, corporate communicators, educators, and anyone who produces audio content. Whether you're recording in your bedroom or a professional studio, our tool adapts to your workflow.</p>
+                    <p>Some common use cases we've seen:</p>
+                    <ul class="list-disc list-inside mt-2 space-y-1 text-sm">
+                        <li>Interview podcasts with guests (requires guest bios and quote attribution)</li>
+                        <li>Solo commentary shows (need topic-focused summaries)</li>
+                        <li>Tech and education podcasts (require resource links and code references)</li>
+                        <li>Business podcasts (need professional CTA sections)</li>
+                        <li>Personal development shows (benefit from actionable takeaways)</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-3">Technology Behind the Tool</h2>
+                    <p>Our AI engine analyzes podcast transcripts to identify key themes, quotes, and structural elements. It then organizes this information into professionally formatted show notes tailored to your chosen template. The system continuously improves through feedback loops and is optimized for accuracy across diverse podcast genres.</p>
+                </div>
+
+                <div class="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl p-4 mt-6">
+                    <p class="text-sm text-amber-800 dark:text-amber-200"><strong>Disclaimer:</strong> 本工具仅供教育目的，不能替代专业心理咨询。Generated show notes are AI-assisted and should be reviewed by humans before publication.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Social Share -->
+        <div class="card rounded-xl p-6 text-center">
+            <h3 class="font-semibold mb-4">Share This Page</h3>
+            <div class="flex justify-center gap-3">
+                <a href="#" class="w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center hover:opacity-80 hover:scale-110 transition" onclick="sharePage('twitter')">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+                <a href="#" class="w-10 h-10 bg-blue-800 text-white rounded-full flex items-center justify-center hover:opacity-80 hover:scale-110 transition" onclick="sharePage('facebook')">
+                    <i data-lucide="facebook" class="w-5 h-5 social-icon"></i>
+                </a>
+                <a href="#" class="w-10 h-10 bg-blue-400 text-white rounded-full flex items-center justify-center hover:opacity-80 hover:scale-110 transition" onclick="sharePage('linkedin')">
+                    <i data-lucide="linkedin" class="w-5 h-5 social-icon"></i>
+                </a>
+                <a href="#" class="w-10 h-10 bg-slate-500 text-white rounded-full flex items-center justify-center hover:opacity-80 hover:scale-110 transition" onclick="copyPageLink()">
+                    <i data-lucide="link" class="w-5 h-5 social-icon"></i>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-slate-900 dark:bg-slate-950 text-slate-300 py-12 mt-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <i data-lucide="mic-2" class="w-6 h-6 text-blue-400 footer-icon"></i>
+                        <span class="font-bold text-white text-lg">PodcastShowNotes.ai</span>
+                    </div>
+                    <p class="text-sm text-slate-400">The fastest, easiest way to generate professional podcast show notes with AI. Free forever.</p>
+                </div>
+                <div><h4 class="font-semibold text-white mb-4">Product</h4>
+                    <ul class="space-y-2 text-sm"><li><a href="index.html" class="hover:text-blue-400 transition">Generator Tool</a></li><li><a href="about.html" class="hover:text-blue-400 transition">About Us</a></li><li><a href="faq.html" class="hover:text-blue-400 transition">FAQ</a></li><li><a href="contact.html" class="hover:text-blue-400 transition">Contact</a></li></ul>
+                </div>
+                <div><h4 class="font-semibold text-white mb-4">Resources</h4>
+                    <ul class="space-y-2 text-sm"><li><a href="blog/index.html" class="hover:text-blue-400 transition">Blog</a></li><li><a href="blog/how-to-write-better-podcast-show-notes.html" class="hover:text-blue-400 transition">Show Notes Guide</a></li></ul>
+                </div>
+                <div><h4 class="font-semibold text-white mb-4">Legal</h4>
+                    <ul class="space-y-2 text-sm"><li><a href="privacy.html" class="hover:text-blue-400 transition">Privacy Policy</a></li><li><a href="terms.html" class="hover:text-blue-400 transition">Terms of Service</a></li></ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-700 pt-8 text-center text-sm text-slate-500">&copy; 2024 PodcastShowNotes.ai. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+        function toggleDarkMode() { document.documentElement.classList.toggle('dark'); localStorage.setItem('darkMode', document.documentElement.classList.contains('dark')); }
+        if (localStorage.getItem('darkMode') === 'true') document.documentElement.classList.add('dark');
+        function toggleMobileMenu() { document.getElementById('mobileMenu').classList.toggle('hidden'); }
+        function sharePage(platform) {
+            const url = encodeURIComponent(window.location.href);
+            const text = encodeURIComponent('Check out PodcastShowNotes.ai — free AI podcast show notes generator');
+            const urls = { twitter: `https://twitter.com/intent/tweet?url=${url}&text=${text}`, facebook: `https://www.facebook.com/sharer/sharer.php?u=${url}`, linkedin: `https://www.linkedin.com/shareArticle?mini=true&url=${url}` };
+            if (urls[platform]) window.open(urls[platform], '_blank', 'width=600,height=400');
+        }
+        function copyPageLink() { navigator.clipboard.writeText(window.location.href); alert('Link copied!'); }
+    </script>
+</body>
+</html>

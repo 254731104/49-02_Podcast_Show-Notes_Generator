@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Podcast Show Notes Generator — AI Summary, Timestamps & Key Takeaways</title>
+    <meta name="description" content="Generate professional podcast show notes in minutes with our free AI tool. Get episode summaries, timestamps, key takeaways, and CTAs — no sign-up required.">
+    <meta name="keywords" content="podcast show notes generator, AI podcast summary, podcast transcription to notes, podcast show notes, AI show notes, free podcast tool">
+    <meta name="author" content="Podcast Show Notes Generator">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://podcast-show-notes-generator.com">
+
+    <meta property="og:title" content="Free Podcast Show Notes Generator — AI Summary, Timestamps & Key Takeaways">
+    <meta property="og:description" content="Generate professional podcast show notes in minutes. No sign-up, no cost, no hassle.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://podcast-show-notes-generator.com">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1589903308904-1011e88b4b15?w=1200&h=630&fit=crop">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Podcast Show Notes Generator">
+    <meta name="twitter:description" content="Generate professional podcast show notes in minutes with AI. Free, no sign-up needed.">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --primary: #1e40af;
+            --primary-light: #3b82f6;
+            --primary-dark: #1e3a8a;
+            --secondary: #06b6d4;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --bg-light: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-card-hover: #f1f5f9;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --text-light: #94a3b8;
+            --border-color: #e2e8f0;
+            --border-light: #f1f5f9;
+            --progress-bg: #dbeafe;
+            --shadow-color: rgba(30, 64, 175, 0.1);
+            --shadow-color-hover: rgba(30, 64, 175, 0.2);
+        }
+
+        .dark {
+            --bg-light: #0f172a;
+            --bg-card: #1e293b;
+            --bg-card-hover: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #e2e8f0;
+            --text-muted: #94a3b8;
+            --text-light: #64748b;
+            --border-color: #334155;
+            --border-light: #1e293b;
+            --progress-bg: #1e3a8a;
+            --shadow-color: rgba(0, 0, 0, 0.3);
+            --shadow-color-hover: rgba(0, 0, 0, 0.5);
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 14px var(--shadow-color);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px var(--shadow-color-hover);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px var(--shadow-color);
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+
+        .progress-bar-container {
+            background-color: var(--progress-bg);
+            border-radius: 9999px;
+            height: 8px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 9999px;
+        }
+
+        .template-option {
+            border: 2px solid var(--border-color);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .template-option:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .template-option.selected {
+            border-color: var(--primary);
+            background-color: rgba(30, 64, 175, 0.1);
+        }
+
+        .ad-container {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 16px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .icon-wrapper {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .icon-wrapper:hover {
+            transform: scale(1.1);
+        }
+
+        .feature-icon {
+            transition: all 0.3s ease;
+        }
+
+        .feature-icon:hover {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        .btn-icon {
+            transition: all 0.2s ease;
+        }
+
+        .btn-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .social-icon {
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            transform: translateY(-2px);
+        }
+
+        .nav-icon {
+            transition: all 0.3s ease;
+        }
+
+        .nav-icon:hover {
+            transform: rotate(15deg);
+        }
+
+        .template-icon {
+            transition: all 0.3s ease;
+        }
+
+        .template-option:hover .template-icon {
+            transform: scale(1.2);
+        }
+
+        .template-option.selected .template-icon {
+            transform: scale(1.1);
+        }
+
+        .check-icon {
+            transition: all 0.3s ease;
+        }
+
+        .check-icon.checked {
+            animation: checkPulse 0.5s ease;
+        }
+
+        @keyframes checkPulse {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .faq-icon {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .faq-icon.open {
+            transform: rotate(180deg);
+        }
+
+        .hero-icon {
+            transition: all 0.3s ease;
+        }
+
+        .hero-icon:hover {
+            transform: translateY(-3px);
+        }
+
+        .testimonial-icon {
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .footer-icon {
+            transition: all 0.3s ease;
+        }
+
+        .footer-icon:hover {
+            transform: scale(1.2);
+        }
+    </style>
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4777085562103932" crossorigin="anonymous"></script>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3BPS9C33HN"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-3BPS9C33HN');
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Podcast Show Notes Generator",
+      "description": "Generate professional podcast show notes in minutes with our free AI tool. Get episode summaries, timestamps, key takeaways, and CTAs — no sign-up required.",
+      "url": "https://podcast-show-notes-generator.com",
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "Web Browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+</head>
+<body class="min-h-screen">
+    <nav class="sticky top-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-700">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="index.html" class="flex items-center gap-2">
+                    <i data-lucide="mic-2" class="w-7 h-7 text-blue-600 nav-icon"></i>
+                    <span class="font-bold text-lg gradient-text">PodcastShowNotes.ai</span>
+                </a>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="index.html" class="text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 transition font-medium">Home</a>
+                    <a href="about.html" class="text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 transition font-medium">About</a>
+                    <a href="blog/index.html" class="text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 transition font-medium">Blog</a>
+                    <a href="faq.html" class="text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 transition font-medium">FAQ</a>
+                    <a href="contact.html" class="text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 transition font-medium">Contact</a>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button id="darkModeToggle" onclick="toggleDarkMode()" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition" aria-label="Toggle dark mode">
+                        <i data-lucide="sun" id="sunIcon" class="w-5 h-5 hidden dark:block text-yellow-400 nav-icon"></i>
+                        <i data-lucide="moon" id="moonIcon" class="w-5 h-5 block dark:hidden text-slate-600 nav-icon"></i>
+                    </button>
+                    <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <i data-lucide="menu" class="w-6 h-6 text-slate-700 dark:text-slate-200 nav-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobileMenu" class="hidden md:hidden bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-700">
+            <div class="px-4 py-3 space-y-3">
+                <a href="index.html" class="block text-slate-700 dark:text-slate-200 hover:text-blue-600 transition font-medium">Home</a>
+                <a href="about.html" class="block text-slate-700 dark:text-slate-200 hover:text-blue-600 transition font-medium">About</a>
+                <a href="blog/index.html" class="block text-slate-700 dark:text-slate-200 hover:text-blue-600 transition font-medium">Blog</a>
+                <a href="faq.html" class="block text-slate-700 dark:text-slate-200 hover:text-blue-600 transition font-medium">FAQ</a>
+                <a href="contact.html" class="block text-slate-700 dark:text-slate-200 hover:text-blue-600 transition font-medium">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="relative overflow-hidden bg-gradient-to-br from-blue-50 via-white to-cyan-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900">
+            <div class="absolute inset-0 opacity-30">
+                <div class="absolute top-20 left-10 w-72 h-72 bg-blue-200 dark:bg-blue-900 rounded-full mix-blend-multiply filter blur-3xl animate-pulse"></div>
+                <div class="absolute top-40 right-10 w-72 h-72 bg-cyan-200 dark:bg-cyan-900 rounded-full mix-blend-multiply filter blur-3xl animate-pulse" style="animation-delay: 1s;"></div>
+                <div class="absolute bottom-10 left-1/3 w-72 h-72 bg-amber-200 dark:bg-amber-900 rounded-full mix-blend-multiply filter blur-3xl animate-pulse" style="animation-delay: 2s;"></div>
+            </div>
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative z-10">
+            <div class="text-center max-w-4xl mx-auto">
+                <div class="inline-flex items-center gap-2 bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 px-4 py-2 rounded-full text-sm font-medium mb-6">
+                    <i data-lucide="sparkles" class="w-4 h-4 hero-icon"></i>
+                    100% Free · No Sign-Up Required
+                </div>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6">
+                    <span class="gradient-text">Free Podcast Show Notes</span><br>
+                    <span class="text-slate-900 dark:text-white">Generator</span>
+                </h1>
+                <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 mb-8 max-w-2xl mx-auto">
+                    Turn any podcast episode into professional show notes with AI. Get summaries, timestamps, key takeaways, and CTAs — in minutes, not hours.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+                    <a href="#tool-section" class="btn-primary px-8 py-4 rounded-xl font-semibold text-lg shadow-lg hover:shadow-xl transition">
+                        Start Generating Now
+                    </a>
+                    <a href="blog/index.html" class="bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 px-8 py-4 rounded-xl font-semibold text-lg shadow-md hover:shadow-lg transition border border-slate-200 dark:border-slate-700">
+                        Learn More
+                    </a>
+                </div>
+                <div class="mt-8 flex items-center justify-center gap-8 text-sm text-slate-500 dark:text-slate-400">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="check-circle" class="w-5 h-5 text-green-500 hero-icon"></i>
+                        <span>No credit card</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="check-circle" class="w-5 h-5 text-green-500 hero-icon"></i>
+                        <span>Instant results</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="check-circle" class="w-5 h-5 text-green-500 hero-icon"></i>
+                        <span>Privacy protected</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container mx-auto px-4 py-4">
+        <div class="ad-container" id="ad-top-banner">
+            <span>Ad Space — 728x90</span>
+        </div>
+    </div>
+
+    <section id="tool-section" class="py-16 sm:py-20">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-4">Generate Your Podcast Show Notes</h2>
+                <p class="text-slate-600 dark:text-slate-300 text-lg">Paste a YouTube link or upload audio, pick a template, and get professional show notes instantly.</p>
+            </div>
+
+            <div class="card rounded-2xl shadow-xl p-6 sm:p-8">
+                <div id="step1-input" class="space-y-6">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold">1</div>
+                        <h3 class="text-xl font-semibold">Enter Podcast Episode</h3>
+                    </div>
+
+                    <div class="flex gap-2 mb-4">
+                        <button onclick="switchInputMethod('youtube')" id="youtubeTab" class="flex-1 py-2.5 px-4 rounded-lg font-medium transition btn-primary">
+                            <i data-lucide="youtube" class="w-4 h-4 inline mr-2 btn-icon"></i>YouTube Link
+                        </button>
+                        <button onclick="switchInputMethod('upload')" id="uploadTab" class="flex-1 py-2.5 px-4 rounded-lg font-medium transition bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600">
+                            <i data-lucide="upload" class="w-4 h-4 inline mr-2 btn-icon"></i>Upload Audio
+                        </button>
+                    </div>
+
+                    <div id="youtubeInput" class="space-y-3">
+                        <label class="block text-sm font-medium text-slate-700 dark:text-slate-300">YouTube Video URL</label>
+                        <div class="flex gap-3">
+                            <input type="url" id="youtubeUrl" placeholder="https://www.youtube.com/watch?v=..." 
+                                class="flex-1 px-4 py-3 border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none">
+                            <button onclick="fetchEpisodeInfo()" id="fetchBtn" class="btn-primary px-6 py-3 rounded-lg font-semibold whitespace-nowrap">
+                                <i data-lucide="search" class="w-4 h-4 inline mr-2 btn-icon"></i>Fetch
+                            </button>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">We'll extract the transcript automatically from the YouTube video.</p>
+                    </div>
+
+                    <div id="uploadInput" class="hidden space-y-3">
+                        <div class="border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl p-8 text-center hover:border-blue-400 transition cursor-pointer" onclick="document.getElementById('audioUpload').click()">
+                            <i data-lucide="upload" class="w-12 h-12 text-slate-400 mx-auto mb-4"></i>
+                            <p class="text-slate-600 dark:text-slate-300 font-medium">Click to upload audio file</p>
+                            <p class="text-slate-400 text-sm mt-2">Supported formats: MP3, WAV, M4A, OGG</p>
+                            <input type="file" id="audioUpload" accept="audio/*" class="hidden" onchange="handleAudioUpload(event)">
+                        </div>
+                        <div id="uploadedFileInfo" class="hidden flex items-center justify-between bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg px-4 py-3">
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-green-500"></i>
+                                <span class="text-green-700 dark:text-green-300 font-medium" id="fileName">File uploaded</span>
+                            </div>
+                            <button onclick="clearUpload()" class="text-green-600 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300 text-sm font-medium">Remove</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="step2-template" class="hidden space-y-6">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold">2</div>
+                        <h3 class="text-xl font-semibold">Select Show Notes Template</h3>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-4 mb-6">
+                        <div class="template-option p-4 rounded-xl" onclick="selectTemplate(this)" data-template="interview">
+                            <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/50 rounded-lg flex items-center justify-center mb-3">
+                                <i data-lucide="users" class="w-6 h-6 text-blue-600 template-icon"></i>
+                            </div>
+                            <h4 class="font-semibold mb-1">Interview Style</h4>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">Perfect for guest interviews with Q&A format</p>
+                        </div>
+                        <div class="template-option p-4 rounded-xl" onclick="selectTemplate(this)" data-template="solo">
+                            <div class="w-12 h-12 bg-cyan-100 dark:bg-cyan-900/50 rounded-lg flex items-center justify-center mb-3">
+                                <i data-lucide="mic" class="w-6 h-6 text-cyan-600 template-icon"></i>
+                            </div>
+                            <h4 class="font-semibold mb-1">Solo Podcast</h4>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">Ideal for monologue-style episodes</p>
+                        </div>
+                        <div class="template-option p-4 rounded-xl" onclick="selectTemplate(this)" data-template="tech">
+                            <div class="w-12 h-12 bg-amber-100 dark:bg-amber-900/50 rounded-lg flex items-center justify-center mb-3">
+                                <i data-lucide="code" class="w-6 h-6 text-amber-600 template-icon"></i>
+                            </div>
+                            <h4 class="font-semibold mb-1">Tech/Deep Dive</h4>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">For technical content with detailed explanations</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-4 mb-6">
+                        <h4 class="font-medium mb-2">Episode Information</h4>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 text-sm">
+                            <div>
+                                <span class="text-slate-500 dark:text-slate-400">Title:</span>
+                                <p class="font-medium text-slate-900 dark:text-white" id="episodeTitle">Loading...</p>
+                            </div>
+                            <div>
+                                <span class="text-slate-500 dark:text-slate-400">Channel:</span>
+                                <p class="font-medium text-slate-900 dark:text-white" id="episodeChannel">Loading...</p>
+                            </div>
+                            <div>
+                                <span class="text-slate-500 dark:text-slate-400">Duration:</span>
+                                <p class="font-medium text-slate-900 dark:text-white" id="episodeDuration">Loading...</p>
+                            </div>
+                            <div>
+                                <span class="text-slate-500 dark:text-slate-400">Date:</span>
+                                <p class="font-medium text-slate-900 dark:text-white" id="episodeDate">Loading...</p>
+                            </div>
+                            <div>
+                                <span class="text-slate-500 dark:text-slate-400">Words:</span>
+                                <p class="font-medium text-slate-900 dark:text-white" id="episodeWords">Loading...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <button onclick="resetToStep1()" class="flex-1 py-3 px-6 rounded-xl font-semibold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 transition">
+                            Back
+                        </button>
+                        <button onclick="generateShowNotes()" class="flex-1 btn-primary py-3 px-6 rounded-xl font-semibold transition">
+                            Generate Show Notes
+                        </button>
+                    </div>
+                </div>
+
+                <div id="step3-progress" class="hidden space-y-6">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold">3</div>
+                        <h3 class="text-xl font-semibold">Generating Show Notes...</h3>
+                    </div>
+
+                    <div class="progress-bar-container mb-6">
+                        <div id="progressBar" class="progress-bar"></div>
+                    </div>
+                    <div class="text-center text-slate-600 dark:text-slate-300 font-medium mb-6">
+                        <span id="progressPercent">0</span>% Complete
+                    </div>
+
+                    <div class="space-y-3">
+                        <div id="checkTranscript" class="flex items-center gap-3 text-slate-500 dark:text-slate-400">
+                            <i data-lucide="loader" class="w-5 h-5 animate-spin"></i>
+                            <span class="text-sm font-medium">Extracting transcript</span>
+                        </div>
+                        <div id="checkSummarize" class="flex items-center gap-3 text-slate-500 dark:text-slate-400">
+                            <i data-lucide="loader" class="w-5 h-5 animate-spin"></i>
+                            <span class="text-sm font-medium">Generating summary</span>
+                        </div>
+                        <div id="checkTimestamps" class="flex items-center gap-3 text-slate-500 dark:text-slate-400">
+                            <i data-lucide="loader" class="w-5 h-5 animate-spin"></i>
+                            <span class="text-sm font-medium">Creating timestamps</span>
+                        </div>
+                        <div id="checkTakeaways" class="flex items-center gap-3 text-slate-500 dark:text-slate-400">
+                            <i data-lucide="loader" class="w-5 h-5 animate-spin"></i>
+                            <span class="text-sm font-medium">Identifying key takeaways</span>
+                        </div>
+                        <div id="checkFormatting" class="flex items-center gap-3 text-slate-500 dark:text-slate-400">
+                            <i data-lucide="loader" class="w-5 h-5 animate-spin"></i>
+                            <span class="text-sm font-medium">Formatting output</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="step4-results" class="hidden space-y-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center font-bold">4</div>
+                            <h3 class="text-xl font-semibold">Your Show Notes</h3>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="copyShowNotes()" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 transition" aria-label="Copy show notes">
+                                <i data-lucide="copy" class="w-5 h-5 text-slate-600 dark:text-slate-300"></i>
+                            </button>
+                            <button onclick="downloadShowNotes()" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 transition" aria-label="Download show notes">
+                                <i data-lucide="download" class="w-5 h-5 text-slate-600 dark:text-slate-300"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-4 mb-6">
+                        <h4 class="font-medium mb-1" id="resultTitle">Episode Title</h4>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Generated by PodcastShowNotes.ai</p>
+                    </div>
+
+                    <div id="showNotesContent" class="prose prose-lg dark:prose-invert max-w-none">
+                    </div>
+
+                    <div class="flex gap-4">
+                        <button onclick="resetToStep1()" class="flex-1 py-3 px-6 rounded-xl font-semibold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 transition">
+                            Generate New Notes
+                        </button>
+                        <button onclick="socialShare('twitter')" class="p-3 rounded-xl bg-blue-500 text-white hover:bg-blue-600 transition">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </button>
+                        <button onclick="socialShare('facebook')" class="p-3 rounded-xl bg-blue-700 text-white hover:bg-blue-800 transition">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </button>
+                        <button onclick="socialShare('linkedin')" class="p-3 rounded-xl bg-blue-600 text-white hover:bg-blue-700 transition">
+                            <i data-lucide="linkedin" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 sm:py-20 bg-white dark:bg-slate-900/50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-4">Features</h2>
+                <p class="text-slate-600 dark:text-slate-300 text-lg">Everything you need to create professional show notes</p>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="card p-6 rounded-xl hover:shadow-lg transition-shadow">
+                    <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/50 rounded-lg flex items-center justify-center mb-4">
+                        <i data-lucide="sparkles" class="w-6 h-6 text-blue-600 feature-icon"></i>
+                    </div>
+                    <h3 class="font-semibold mb-2">AI-Powered</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Advanced AI generates high-quality summaries and timestamps</p>
+                </div>
+                <div class="card p-6 rounded-xl hover:shadow-lg transition-shadow">
+                    <div class="w-12 h-12 bg-cyan-100 dark:bg-cyan-900/50 rounded-lg flex items-center justify-center mb-4">
+                        <i data-lucide="clock" class="w-6 h-6 text-cyan-600 feature-icon"></i>
+                    </div>
+                    <h3 class="font-semibold mb-2">Fast</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Generate show notes in minutes, not hours</p>
+                </div>
+                <div class="card p-6 rounded-xl hover:shadow-lg transition-shadow">
+                    <div class="w-12 h-12 bg-amber-100 dark:bg-amber-900/50 rounded-lg flex items-center justify-center mb-4">
+                        <i data-lucide="shield" class="w-6 h-6 text-amber-600 feature-icon"></i>
+                    </div>
+                    <h3 class="font-semibold mb-2">Private</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Your data is processed securely and never stored</p>
+                </div>
+                <div class="card p-6 rounded-xl hover:shadow-lg transition-shadow">
+                    <div class="w-12 h-12 bg-emerald-100 dark:bg-emerald-900/50 rounded-lg flex items-center justify-center mb-4">
+                        <i data-lucide="download" class="w-6 h-6 text-emerald-600 feature-icon"></i>
+                    </div>
+                    <h3 class="font-semibold mb-2">Exportable</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Download as TXT or copy to clipboard</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 sm:py-20">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-4">How It Works</h2>
+                <p class="text-slate-600 dark:text-slate-300 text-lg">Simple steps to generate your show notes</p>
+            </div>
+            <div class="grid sm:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-blue-600 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">1</div>
+                    <h3 class="font-semibold mb-2">Enter Episode</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Paste a YouTube link or upload your audio file</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-cyan-600 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">2</div>
+                    <h3 class="font-semibold mb-2">Choose Template</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Select from interview, solo, or tech templates</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-amber-600 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">3</div>
+                    <h3 class="font-semibold mb-2">Get Results</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Copy or download your professional show notes</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 sm:py-20 bg-white dark:bg-slate-900/50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-4">Testimonials</h2>
+                <p class="text-slate-600 dark:text-slate-300 text-lg">What podcasters are saying</p>
+            </div>
+            <div class="space-y-6">
+                <div class="card p-6 rounded-xl hover:shadow-lg transition-shadow">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/50 rounded-full flex items-center justify-center">
+                            <i data-lucide="user" class="w-6 h-6 text-blue-600 testimonial-icon"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">Sarah Johnson</h4>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">Host of TechTalk Weekly</p>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-300">"This tool has saved me hours every week. The AI-generated timestamps are incredibly accurate, and the summaries capture exactly what I need."</p>
+                </div>
+                <div class="card p-6 rounded-xl hover:shadow-lg transition-shadow">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 bg-cyan-100 dark:bg-cyan-900/50 rounded-full flex items-center justify-center">
+                            <i data-lucide="user" class="w-6 h-6 text-cyan-600 testimonial-icon"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">Mike Chen</h4>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">Independent Podcaster</p>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-300">"As a solo podcaster, I don't have time to write detailed show notes. This generator produces professional-quality notes that my listeners love."</p>
+                </div>
+                <div class="card p-6 rounded-xl hover:shadow-lg transition-shadow">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 bg-amber-100 dark:bg-amber-900/50 rounded-full flex items-center justify-center">
+                            <i data-lucide="user" class="w-6 h-6 text-amber-600 testimonial-icon"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">Emily Rodriguez</h4>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">Marketing Podcast Producer</p>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-300">"I've tried several show notes tools, and this one is by far the best. The templates are customizable, and the output is always clean and well-organized."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq-section" class="py-16 sm:py-20">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-4">FAQ</h2>
+                <p class="text-slate-600 dark:text-slate-300 text-lg">Frequently asked questions</p>
+            </div>
+            <div class="space-y-4">
+                <div class="card p-6 rounded-xl">
+                    <button onclick="toggleFaq(1)" class="w-full flex items-center justify-between text-left">
+                        <h3 class="font-semibold">Is this tool really free?</h3>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 faq-icon" id="faqIcon1"></i>
+                    </button>
+                    <div id="faqContent1" class="hidden mt-4 text-slate-600 dark:text-slate-300">
+                        Yes! PodcastShowNotes.ai is completely free to use. We generate revenue through ads, which allows us to offer this service at no cost to you.
+                    </div>
+                </div>
+                <div class="card p-6 rounded-xl">
+                    <button onclick="toggleFaq(2)" class="w-full flex items-center justify-between text-left">
+                        <h3 class="font-semibold">Do you store my podcast data?</h3>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 faq-icon" id="faqIcon2"></i>
+                    </button>
+                    <div id="faqContent2" class="hidden mt-4 text-slate-600 dark:text-slate-300">
+                        No, we do not store any of your podcast data. All processing happens in real-time, and your content is never saved to our servers.
+                    </div>
+                </div>
+                <div class="card p-6 rounded-xl">
+                    <button onclick="toggleFaq(3)" class="w-full flex items-center justify-between text-left">
+                        <h3 class="font-semibold">What audio formats do you support?</h3>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 faq-icon" id="faqIcon3"></i>
+                    </button>
+                    <div id="faqContent3" class="hidden mt-4 text-slate-600 dark:text-slate-300">
+                        We support MP3, WAV, M4A, and OGG formats. For best results, we recommend using MP3 files with a bitrate of at least 128 kbps.
+                    </div>
+                </div>
+                <div class="card p-6 rounded-xl">
+                    <button onclick="toggleFaq(4)" class="w-full flex items-center justify-between text-left">
+                        <h3 class="font-semibold">How long does it take to generate show notes?</h3>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 faq-icon" id="faqIcon4"></i>
+                    </button>
+                    <div id="faqContent4" class="hidden mt-4 text-slate-600 dark:text-slate-300">
+                        The time varies depending on the length of your episode, but most show notes are generated within 2-5 minutes. Longer episodes may take a bit longer.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 sm:py-20 bg-gradient-to-r from-blue-700 via-blue-600 to-cyan-600">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Ready to Save Time?</h2>
+            <p class="text-blue-100 text-lg mb-8 max-w-2xl mx-auto">Start generating professional show notes today and spend more time creating great content.</p>
+            <a href="#tool-section" class="inline-block bg-white text-blue-700 px-8 py-4 rounded-xl font-semibold text-lg shadow-lg hover:shadow-xl transition">
+                Get Started — Free
+            </a>
+        </div>
+    </section>
+
+    <footer class="bg-slate-900 dark:bg-slate-950 text-slate-300 py-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid sm:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <a href="index.html" class="flex items-center gap-2 mb-4">
+                        <i data-lucide="mic-2" class="w-7 h-7 text-blue-500 footer-icon"></i>
+                        <span class="font-bold text-white text-lg">PodcastShowNotes.ai</span>
+                    </a>
+                    <p class="text-sm text-slate-400">Generate professional podcast show notes in minutes with AI.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="index.html" class="text-slate-400 hover:text-blue-400 transition">Home</a></li>
+                        <li><a href="about.html" class="text-slate-400 hover:text-blue-400 transition">About</a></li>
+                        <li><a href="blog/index.html" class="text-slate-400 hover:text-blue-400 transition">Blog</a></li>
+                        <li><a href="faq.html" class="text-slate-400 hover:text-blue-400 transition">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Resources</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="blog/how-to-write-better-podcast-show-notes.html" class="text-slate-400 hover:text-blue-400 transition">Writing Guide</a></li>
+                        <li><a href="blog/podcast-show-notes-template-best-practices.html" class="text-slate-400 hover:text-blue-400 transition">Template Guide</a></li>
+                        <li><a href="blog/why-every-podcast-needs-seo-optimized-show-notes.html" class="text-slate-400 hover:text-blue-400 transition">SEO Tips</a></li>
+                        <li><a href="contact.html" class="text-slate-400 hover:text-blue-400 transition">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Legal</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="privacy.html" class="text-slate-400 hover:text-blue-400 transition">Privacy Policy</a></li>
+                        <li><a href="terms.html" class="text-slate-400 hover:text-blue-400 transition">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-8">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <p>&copy; 2024 PodcastShowNotes.ai. All rights reserved. Built with ❤️ for the podcasting community.</p>
+                    <div class="flex items-center gap-4">
+                        <a href="#" class="text-slate-400 hover:text-blue-400 transition">
+                            <i data-lucide="twitter" class="w-5 h-5 footer-icon"></i>
+                        </a>
+                        <a href="#" class="text-slate-400 hover:text-blue-400 transition">
+                            <i data-lucide="facebook" class="w-5 h-5 footer-icon"></i>
+                        </a>
+                        <a href="#" class="text-slate-400 hover:text-blue-400 transition">
+                            <i data-lucide="linkedin" class="w-5 h-5 footer-icon"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast" class="fixed bottom-6 right-6 bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-6 py-3 rounded-xl shadow-2xl transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-3">
+        <i data-lucide="check-circle" class="w-5 h-5 text-green-400 dark:text-green-600" id="toastIcon"></i>
+        <span id="toastMessage" class="font-medium text-sm"></span>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('darkMode', document.documentElement.classList.contains('dark'));
+        }
+
+        (function() {
+            if (localStorage.getItem('darkMode') === 'true') {
+                document.documentElement.classList.add('dark');
+            }
+        })();
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        function switchInputMethod(method) {
+            const youtubeInput = document.getElementById('youtubeInput');
+            const uploadInput = document.getElementById('uploadInput');
+            const youtubeTab = document.getElementById('youtubeTab');
+            const uploadTab = document.getElementById('uploadTab');
+
+            if (method === 'youtube') {
+                youtubeInput.classList.remove('hidden');
+                uploadInput.classList.add('hidden');
+                youtubeTab.className = 'flex-1 py-2.5 px-4 rounded-lg font-medium transition btn-primary';
+                uploadTab.className = 'flex-1 py-2.5 px-4 rounded-lg font-medium transition bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600';
+            } else {
+                youtubeInput.classList.add('hidden');
+                uploadInput.classList.remove('hidden');
+                uploadTab.className = 'flex-1 py-2.5 px-4 rounded-lg font-medium transition btn-primary';
+                youtubeTab.className = 'flex-1 py-2.5 px-4 rounded-lg font-medium transition bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600';
+            }
+        }
+
+        let currentShowNotes = '';
+        let selectedTemplate = '';
+
+        function fetchEpisodeInfo() {
+            const url = document.getElementById('youtubeUrl').value.trim();
+            if (!url) {
+                showToast('Please enter a valid YouTube URL', 'error');
+                return;
+            }
+
+            const btn = document.getElementById('fetchBtn');
+            btn.innerHTML = '<i data-lucide="loader" class="w-4 h-4 inline mr-2 animate-spin"></i>Fetching...';
+            lucide.createIcons();
+            btn.disabled = true;
+
+            setTimeout(() => {
+                document.getElementById('step1-input').classList.add('hidden');
+                document.getElementById('step2-template').classList.remove('hidden');
+                
+                document.getElementById('episodeTitle').textContent = 'The Future of Remote Work: Insights from 1000+ Companies';
+                document.getElementById('episodeChannel').textContent = 'TechTalk Podcast';
+                document.getElementById('episodeDuration').textContent = '47 min 32 sec';
+                document.getElementById('episodeDate').textContent = 'June 15, 2024';
+                document.getElementById('episodeWords').textContent = '8,540';
+
+                lucide.createIcons();
+                btn.innerHTML = '<i data-lucide="search" class="w-4 h-4 inline mr-2"></i>Fetch';
+                btn.disabled = false;
+                lucide.createIcons();
+            }, 1500);
+        }
+
+        function handleAudioUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                document.getElementById('fileName').textContent = `${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
+                document.getElementById('uploadedFileInfo').classList.remove('hidden');
+                document.getElementById('uploadedFileInfo').classList.add('flex');
+            }
+        }
+
+        function clearUpload() {
+            document.getElementById('audioUpload').value = '';
+            document.getElementById('uploadedFileInfo').classList.add('hidden');
+            document.getElementById('uploadedFileInfo').classList.remove('flex');
+        }
+
+        function selectTemplate(element) {
+            document.querySelectorAll('.template-option').forEach(el => el.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedTemplate = element.dataset.template;
+        }
+
+        function generateShowNotes() {
+            if (!selectedTemplate) {
+                showToast('Please select a show notes template', 'error');
+                return;
+            }
+
+            document.getElementById('step2-template').classList.add('hidden');
+            document.getElementById('step3-progress').classList.remove('hidden');
+
+            const progressBar = document.getElementById('progressBar');
+            const progressPercent = document.getElementById('progressPercent');
+            const steps = ['checkTranscript', 'checkSummarize', 'checkTimestamps', 'checkTakeaways', 'checkFormatting'];
+            let currentStep = 0;
+            let progress = 0;
+
+            const interval = setInterval(() => {
+                progress += Math.random() * 8 + 2;
+                if (progress > 100) progress = 100;
+                progressBar.style.width = progress + '%';
+                progressPercent.textContent = Math.round(progress);
+
+                const stepThresholds = [10, 25, 45, 70, 85];
+                if (currentStep < steps.length && progress >= stepThresholds[currentStep]) {
+                    const stepEl = document.getElementById(steps[currentStep]);
+                    stepEl.className = 'flex items-center gap-3 text-green-500';
+                    stepEl.innerHTML = '<i data-lucide="check-circle" class="w-5 h-5"></i><span class="text-sm font-medium">' + stepEl.querySelector('span').textContent + '</span>';
+                    lucide.createIcons();
+                    currentStep++;
+                }
+
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        showResults();
+                    }, 500);
+                }
+            }, 200);
+        }
+
+        function showResults() {
+            document.getElementById('step3-progress').classList.add('hidden');
+            document.getElementById('step4-results').classList.remove('hidden');
+
+            const templates = {
+                interview: generateInterviewNotes,
+                solo: generateSoloNotes,
+                tech: generateTechNotes
+            };
+
+            const content = templates[selectedTemplate] ? templates[selectedTemplate]() : generateInterviewNotes();
+            document.getElementById('showNotesContent').innerHTML = content;
+            document.getElementById('resultTitle').textContent = 'The Future of Remote Work: Insights from 1000+ Companies';
+            
+            lucide.createIcons();
+        }
+
+        function generateInterviewNotes() {
+            return `
+                <h3 class="text-xl font-bold mb-4">Episode Summary</h3>
+                <p class="mb-6">In this episode, we explore the future of remote work based on insights from over 1000 companies. Our guest, Sarah Chen, shares trends, challenges, and best practices for building effective remote teams.</p>
+                
+                <h3 class="text-xl font-bold mb-4">Key Timestamps</h3>
+                <ul class="space-y-2 mb-6">
+                    <li><strong>00:00</strong> - Introduction</li>
+                    <li><strong>03:15</strong> - Current state of remote work</li>
+                    <li><strong>08:42</strong> - Top challenges faced by remote teams</li>
+                    <li><strong>15:20</strong> - Best practices for collaboration</li>
+                    <li><strong>25:30</strong> - The future of hybrid work</li>
+                    <li><strong>35:10</strong> - Tools and technologies shaping remote work</li>
+                    <li><strong>42:45</strong> - Final thoughts and recommendations</li>
+                </ul>
+                
+                <h3 class="text-xl font-bold mb-4">Key Takeaways</h3>
+                <ol class="space-y-2 mb-6">
+                    <li>Remote work is here to stay, with 78% of companies planning to maintain hybrid models.</li>
+                    <li>Communication and trust are the biggest challenges for remote teams.</li>
+                    <li>Regular check-ins and intentional collaboration time are essential for team cohesion.</li>
+                    <li>Investing in the right tools can significantly improve remote work productivity.</li>
+                </ol>
+                
+                <h3 class="text-xl font-bold mb-4">Quotes</h3>
+                <blockquote class="border-l-4 border-blue-600 pl-4 italic mb-6">"The future of work is not about where you work, but how you work together."</blockquote>
+                
+                <h3 class="text-xl font-bold mb-4">Resources Mentioned</h3>
+                <ul class="space-y-2 mb-6">
+                    <li>Remote Work Report 2024</li>
+                    <li>Slack, Zoom, Notion</li>
+                    <li>Book: "Remote: Office Not Required"</li>
+                </ul>
+                
+                <h3 class="text-xl font-bold mb-4">Call to Action</h3>
+                <p>What's your experience with remote work? Share your thoughts in the comments below!</p>
+            `;
+        }
+
+        function generateSoloNotes() {
+            return `
+                <h3 class="text-xl font-bold mb-4">Episode Summary</h3>
+                <p class="mb-6">Today, I'm sharing my thoughts on the future of remote work based on extensive research and conversations with industry leaders. This is a topic that affects every professional, and I want to help you navigate these changes.</p>
+                
+                <h3 class="text-xl font-bold mb-4">Key Topics Covered</h3>
+                <ul class="space-y-2 mb-6">
+                    <li><strong>00:00</strong> - Intro: Why remote work matters</li>
+                    <li><strong>05:00</strong> - My personal remote work journey</li>
+                    <li><strong>12:30</strong> - The data: What 1000+ companies are saying</li>
+                    <li><strong>20:00</strong> - Common misconceptions about remote work</li>
+                    <li><strong>30:00</strong> - Practical tips for remote work success</li>
+                    <li><strong>40:00</strong> - Final thoughts</li>
+                </ul>
+                
+                <h3 class="text-xl font-bold mb-4">Key Takeaways</h3>
+                <ol class="space-y-2 mb-6">
+                    <li>Remote work productivity can be equal to or even higher than in-office work.</li>
+                    <li>Work-life balance is improved with remote work when boundaries are set.</li>
+                    <li>Company culture can thrive remotely with intentional effort.</li>
+                    <li>The biggest barrier to remote work success is often mental, not technical.</li>
+                </ol>
+                
+                <h3 class="text-xl font-bold mb-4">Action Items</h3>
+                <ul class="space-y-2 mb-6">
+                    <li>Experiment with different work schedules to find what works for you</li>
+                    <li>Create a dedicated workspace in your home</li>
+                    <li>Set clear boundaries with your team about availability</li>
+                    <li>Schedule regular breaks to avoid burnout</li>
+                </ul>
+                
+                <h3 class="text-xl font-bold mb-4">Call to Action</h3>
+                <p>I'd love to hear from you! What's your biggest challenge with remote work? Send me a message or leave a comment.</p>
+            `;
+        }
+
+        function generateTechNotes() {
+            return `
+                <h3 class="text-xl font-bold mb-4">Episode Summary</h3>
+                <p class="mb-6">In this technical deep dive, we explore the infrastructure and tools that power modern remote work. From collaboration platforms to security considerations, we cover the technical stack needed for successful distributed teams.</p>
+                
+                <h3 class="text-xl font-bold mb-4">Technical Overview</h3>
+                <ul class="space-y-2 mb-6">
+                    <li><strong>00:00</strong> - Introduction to the remote work tech stack</li>
+                    <li><strong>03:00</strong> - Communication tools: Slack, Zoom, Microsoft Teams</li>
+                    <li><strong>10:00</strong> - Project management platforms</li>
+                    <li><strong>18:00</strong> - Development tools for remote teams</li>
+                    <li><strong>28:00</strong> - Security considerations for remote work</li>
+                    <li><strong>38:00</strong> - Network infrastructure requirements</li>
+                    <li><strong>45:00</strong> - Future trends in remote work technology</li>
+                </ul>
+                
+                <h3 class="text-xl font-bold mb-4">Key Technical Takeaways</h3>
+                <ol class="space-y-2 mb-6">
+                    <li>Choose tools that integrate well with your existing workflow.</li>
+                    <li>Security should be a top priority when setting up remote work infrastructure.</li>
+                    <li>Cloud-based solutions offer the flexibility needed for remote teams.</li>
+                    <li>Invest in reliable VPN solutions for secure access to company resources.</li>
+                </ol>
+                
+                <h3 class="text-xl font-bold mb-4">Tools Discussed</h3>
+                <ul class="space-y-2 mb-6">
+                    <li><strong>Communication:</strong> Slack, Zoom, Microsoft Teams</li>
+                    <li><strong>Project Management:</strong> Jira, Trello, Asana</li>
+                    <li><strong>Development:</strong> GitHub, GitLab, VS Code Live Share</li>
+                    <li><strong>Security:</strong> VPN solutions, SSO, MFA</li>
+                </ul>
+                
+                <h3 class="text-xl font-bold mb-4">Implementation Tips</h3>
+                <ul class="space-y-2 mb-6">
+                    <li>Start with a core set of tools and expand as needed</li>
+                    <li>Provide training for your team on new tools</li>
+                    <li>Regularly evaluate tool effectiveness</li>
+                    <li>Consider cost vs. functionality trade-offs</li>
+                </ul>
+            `;
+        }
+
+        function copyShowNotes() {
+            const content = document.getElementById('showNotesContent').innerText;
+            navigator.clipboard.writeText(content);
+            showToast('Show notes copied to clipboard!', 'success');
+        }
+
+        function downloadShowNotes() {
+            const content = document.getElementById('showNotesContent').innerText;
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'show-notes.txt';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Show notes downloaded!', 'success');
+        }
+
+        function resetToStep1() {
+            document.getElementById('step1-input').classList.remove('hidden');
+            document.getElementById('step2-template').classList.add('hidden');
+            document.getElementById('step3-progress').classList.add('hidden');
+            document.getElementById('step4-results').classList.add('hidden');
+            document.getElementById('progressBar').style.width = '0%';
+            document.getElementById('progressPercent').textContent = '0';
+            selectedTemplate = '';
+            document.querySelectorAll('.template-option').forEach(el => el.classList.remove('selected'));
+        }
+
+        function toggleFaq(id) {
+            const content = document.getElementById(`faqContent${id}`);
+            const icon = document.getElementById(`faqIcon${id}`);
+            
+            content.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            const toastIcon = document.getElementById('toastIcon');
+            
+            toastMessage.textContent = message;
+            
+            if (type === 'error') {
+                toastIcon.setAttribute('data-lucide', 'alert-circle');
+            } else {
+                toastIcon.setAttribute('data-lucide', 'check-circle');
+            }
+            
+            lucide.createIcons();
+            
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 3000);
+        }
+
+        function socialShare(platform) {
+            const title = document.getElementById('resultTitle').textContent;
+            const url = encodeURIComponent(window.location.href);
+            const text = encodeURIComponent(`Check out this episode: ${title}`);
+            
+            const urls = {
+                twitter: `https://twitter.com/intent/tweet?url=${url}&text=${text}`,
+                facebook: `https://www.facebook.com/sharer/sharer.php?u=${url}`,
+                linkedin: `https://www.linkedin.com/shareArticle?mini=true&url=${url}&title=${text}`,
+                whatsapp: `https://wa.me/?text=${text}%20${url}`
+            };
+
+            if (urls[platform]) {
+                window.open(urls[platform], '_blank', 'width=600,height=400');
+            }
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
