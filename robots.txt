@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 
-Sitemap: https://podcast-show-notes-generator.com/sitemap.xml
+Sitemap: https://podcast-show-notes-generator.254731104.workers.dev/sitemap.xml
