@@ -1,73 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-    <url>
-        <loc>https://podcast-show-notes-generator.254731104.workers.dev</loc>
-        <lastmod>2024-06-20</lastmod>
-        <priority>1.00</priority>
-    </url>
-    <url>
-        <loc>https://podcast-show-notes-generator.254731104.workers.dev/about.html</loc>
-        <lastmod>2024-06-20</lastmod>
-        <priority>0.80</priority>
-    </url>
-    <url>
-        <loc>https://podcast-show-notes-generator.254731104.workers.dev/contact.html</loc>
-        <lastmod>2024-06-20</lastmod>
-        <priority>0.70</priority>
-    </url>
-    <url>
-        <loc>https://podcast-show-notes-generator.254731104.workers.dev/faq.html</loc>
-        <lastmod>2024-06-20</lastmod>
-        <priority>0.70</priority>
-    </url>
-    <url>
-        <loc>https://podcast-show-notes-generator.254731104.workers.dev/privacy.html</loc>
-        <lastmod>2024-06-20</lastmod>
-        <priority>0.60</priority>
-    </url>
-    <url>
-        <loc>https://podcast-show-notes-generator.254731104.workers.dev/terms.html</loc>
-        <lastmod>2024-06-20</lastmod>
-        <priority>0.60</priority>
-    </url>
-    <url>
-        <loc>https://podcast-show-notes-generator.254731104.workers.dev/blog</loc>
-        <lastmod>2024-06-20</lastmod>
-        <priority>0.80</priority>
-    </url>
-    <url>
-        <loc>https://podcast-show-notes-generator.254731104.workers.dev/blog/how-to-write-better-podcast-show-notes.html</loc>
-        <lastmod>2024-06-20</lastmod>
-        <priority>0.70</priority>
-    </url>
-    <url>
-        <loc>https://podcast-show-notes-generator.254731104.workers.dev/blog/best-tools-for-generating-podcast-show-notes-automatically.html</loc>
-        <lastmod>2024-06-20</lastmod>
-        <priority>0.70</priority>
-    </url>
-    <url>
-        <loc>https://podcast-show-notes-generator.254731104.workers.dev/blog/podcast-show-notes-template-best-practices.html</loc>
-        <lastmod>2024-06-20</lastmod>
-        <priority>0.70</priority>
-    </url>
-    <url>
-        <loc>https://podcast-show-notes-generator.254731104.workers.dev/blog/how-to-increase-podcast-listeners-with-good-show-notes.html</loc>
-        <lastmod>2024-06-20</lastmod>
-        <priority>0.70</priority>
-    </url>
-    <url>
-        <loc>https://podcast-show-notes-generator.254731104.workers.dev/blog/why-every-podcast-needs-seo-optimized-show-notes.html</loc>
-        <lastmod>2024-06-20</lastmod>
-        <priority>0.70</priority>
-    </url>
-    <url>
-        <loc>https://podcast-show-notes-generator.254731104.workers.dev/blog/from-transcription-to-show-notes-the-complete-guide.html</loc>
-        <lastmod>2024-06-20</lastmod>
-        <priority>0.70</priority>
-    </url>
-    <url>
-        <loc>https://podcast-show-notes-generator.254731104.workers.dev/blog/monetizing-your-podcast-through-better-show-notes.html</loc>
-        <lastmod>2024-06-20</lastmod>
-        <priority>0.70</priority>
-    </url>
+<url><loc>https://podcast-show-notes-generator.254731104.workers.dev</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://podcast-show-notes-generator.254731104.workers.dev/about.html</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://podcast-show-notes-generator.254731104.workers.dev/blog/best-tools-for-generating-podcast-show-notes-automatically.html</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://podcast-show-notes-generator.254731104.workers.dev/blog/from-transcription-to-show-notes-the-complete-guide.html</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://podcast-show-notes-generator.254731104.workers.dev/blog/how-to-increase-podcast-listeners-with-good-show-notes.html</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://podcast-show-notes-generator.254731104.workers.dev/blog/how-to-write-better-podcast-show-notes.html</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://podcast-show-notes-generator.254731104.workers.dev/blog/index.html</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://podcast-show-notes-generator.254731104.workers.dev/blog/monetizing-your-podcast-through-better-show-notes.html</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://podcast-show-notes-generator.254731104.workers.dev/blog/podcast-show-notes-template-best-practices.html</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://podcast-show-notes-generator.254731104.workers.dev/blog/why-every-podcast-needs-seo-optimized-show-notes.html</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://podcast-show-notes-generator.254731104.workers.dev/contact.html</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://podcast-show-notes-generator.254731104.workers.dev/faq.html</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://podcast-show-notes-generator.254731104.workers.dev/index.html</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://podcast-show-notes-generator.254731104.workers.dev/privacy.html</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://podcast-show-notes-generator.254731104.workers.dev/terms.html</loc><lastmod>2026-12-04</lastmod></url>
 </urlset>
